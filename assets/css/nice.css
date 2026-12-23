@@ -352,3 +352,7 @@ dl.alamat dd{margin:4px 0 0}
 .video-blok figure{margin:0}
 .video-blok video{display:block;width:100%;height:auto;aspect-ratio:478/850;background:#000}
 @media (max-width:960px){.video-blok{grid-template-columns:1fr;gap:24px}.video-blok figure{width:100%;max-width:320px;margin:0 auto}}
+
+/* 5 foto lokasi (23 Des 2026, Kendal) */
+.foto-deret.lima{grid-template-columns:repeat(5,1fr)}
+@media (max-width:960px){.foto-deret.lima{grid-template-columns:1fr 1fr}.foto-deret.lima figure:first-child{grid-column:1/-1}.foto-deret.lima figure:first-child img{aspect-ratio:1/1;object-position:50% 85%}}
