@@ -346,3 +346,9 @@ dl.alamat dd{margin:4px 0 0}
 .grafik .baris.sorot{background:#EEF5EF;margin:0 -12px;padding:12px 12px 14px;border-bottom:2px solid var(--hijau)}
 .grafik .baris.sorot .nama b{color:var(--navy);font-weight:700;font-size:19px}
 .grafik .baris.sorot .rel i{background:var(--hijau)}
+
+/* video beranda */
+.video-blok{display:grid;grid-template-columns:1fr 320px;gap:48px;align-items:center}
+.video-blok figure{margin:0}
+.video-blok video{display:block;width:100%;height:auto;aspect-ratio:478/850;background:#000}
+@media (max-width:960px){.video-blok{grid-template-columns:1fr;gap:24px}.video-blok figure{width:100%;max-width:320px;margin:0 auto}}
