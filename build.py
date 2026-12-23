@@ -10,7 +10,7 @@ from datetime import date
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 DOMAIN = "https://niceincinerator.id"
 PER = "Desember 2026"            # tanggal data jumlah unit
-UNIT, LOKASI, KARYAWAN = 8, 7, 29
+UNIT, LOKASI, KARYAWAN = 9, 8, 29
 
 WA1, WA1_TAMPIL = "628129903131", "+62 812-990-3131"
 TEL2, TEL2_TAMPIL = "62881022759093", "+62 881-0227-59093"
@@ -92,6 +92,7 @@ LOKASI_DAFTAR = [
     ("Pengelola TPS", "Tigaraksa, Tangerang"),
     ("Pesantren", "Depok"),
     ("Perumahan", "Bandung"),
+    ("Pasar Weleri", "Kendal, Jawa Tengah"),
     ("TPST Carangsari (2 unit)", "Bali"),
     ("TPST Catu", "Bali"),
 ]
@@ -323,7 +324,8 @@ def k_banding():
 
 def k_lokasi(foto=True):
     li = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in LOKASI_DAFTAR)
-    deret = """<div class="foto-deret">
+    deret = """<div class="foto-deret lima">
+  <figure><img src="assets/img/lokasi-kendal.jpg" alt="Mesin insinerator NICE AG-500 terpasang di Pasar Weleri, Kabupaten Kendal" width="640" height="960" loading="lazy"><figcaption>Terbaru: Pasar Weleri, Kendal</figcaption></figure>
   <figure><img src="assets/img/lokasi-tangerang.jpg" alt="Unit NICE di lokasi pengelola TPS, Tangerang" width="487" height="731" loading="lazy"><figcaption>Pengelola TPS, Tangerang</figcaption></figure>
   <figure><img src="assets/img/lokasi-cikarang.jpg" alt="Unit NICE di kawasan industri, Cikarang" width="480" height="721" loading="lazy"><figcaption>Kawasan industri, Cikarang</figcaption></figure>
   <figure><img src="assets/img/lokasi-depok.jpg" alt="Unit NICE di pesantren, Depok" width="487" height="731" loading="lazy"><figcaption>Pesantren, Depok</figcaption></figure>
@@ -331,7 +333,7 @@ def k_lokasi(foto=True):
 </div>""" if foto else ""
     return f"""<div class="lokasi">
   <div><ul class="daftar-lokasi">{li}</ul></div>
-  <figure class="peta"><img src="assets/img/peta-instalasi.png" alt="Peta sebaran unit: Jabodetabek 4 unit, Bandung 1 unit, Bali 3 unit" width="1586" height="486" loading="lazy"><figcaption>Jabodetabek 4 unit · Bandung 1 unit · Bali 3 unit</figcaption></figure>
+  <figure class="peta"><img src="assets/img/peta-instalasi.png" alt="Peta sebaran unit: Jabodetabek 4 unit, Bandung 1 unit, Kendal 1 unit, Bali 3 unit" width="1586" height="486" loading="lazy"><figcaption>Jabodetabek 4 unit · Bandung 1 unit · Kendal 1 unit · Bali 3 unit</figcaption></figure>
 </div>{deret}"""
 
 def k_jaminan():
@@ -411,7 +413,7 @@ def beranda():
   <div class="teks">
     <p class="label">NICE Hydrothermal Incinerator</p>
     <h1><span>Olah sisa sampah</span><span>di lokasi,</span><span>tanpa BBM.</span></h1>
-    <p class="lead">Mesin pengolah sampah buatan Indonesia, kapasitas 100–1.000 kg per jam. Emisinya teruji laboratorium dan sudah bekerja di {LOKASI} lokasi.</p>
+    <p class="lead">Mesin pengolah sampah buatan Indonesia, kapasitas 100–1.000 kg per jam. Emisinya teruji laboratorium, dan mesinnya sudah terpasang di {LOKASI} lokasi.</p>
     <div class="aksi">
       <a class="tbl wa" href="{WA_HITUNG}">{IKON_WA} Konsultasi lewat WhatsApp</a>
       <a class="panah" href="produk.html">Lihat pilihan tipe →</a>
@@ -421,7 +423,7 @@ def beranda():
   <figure class="foto"><img src="assets/img/hero-ag300-carangsari.jpg" alt="Mesin insinerator NICE AG-300 bermotif ukiran Bali, terpasang di TPST Carangsari, Bali" width="1086" height="1448" fetchpriority="high"><figcaption>AG-300 terpasang · TPST Carangsari, Bali</figcaption></figure>
 </div></section>
 <section class="bukti-jalur"><div class="wrap"><ul>
-  <li><span class="angka">{UNIT} unit</span><span>terpasang di {LOKASI} lokasi, semuanya beroperasi ({PER})</span></li>
+  <li><span class="angka">{UNIT} unit</span><span>terpasang di {LOKASI} lokasi. Terbaru: Pasar Weleri, Kendal ({PER})</span></li>
   <li><span class="angka">0,034</span><span>dioksin & furan, batasnya 0,1. Semua parameter emisi di bawah baku mutu (uji lapangan, Nov 2026)</span></li>
   <li><span class="angka">±63%</span><span>TKDN Kemenperin, tipe 300, 500, dan 1.000</span></li>
   <li><span class="angka">SNI 8423</span><span>bersertifikat, berlaku sampai 2029</span></li>
@@ -435,7 +437,7 @@ def beranda():
   <a href="cara-kerja.html"><img src="assets/img/tirai-udara.jpg" alt="" loading="lazy" style="object-position:50% 40%"><h3>Cara kerja</h3><p>Lima tahap, dua ruang bakar, asap disaring uap air.</p><span>Selengkapnya</span></a>
   <a href="bukti.html"><img src="assets/img/dok-binalab.png" alt="" loading="lazy" style="object-fit:cover;object-position:top"><h3>Uji emisi & legalitas</h3><p>Termasuk dioksin & furan, plus SNI dan TKDN.</p><span>Selengkapnya</span></a>
   <a href="regulasi.html"><img src="assets/img/p549-hal1.jpg" alt="" loading="lazy" style="object-position:top"><h3>Aturan Menteri LH</h3><p>Isi Surat P.549/2026 dalam bahasa sederhana.</p><span>Selengkapnya</span></a>
-  <a href="instalasi.html"><img src="assets/img/lokasi-carangsari.jpg" alt="" loading="lazy"><h3>Lokasi terpasang</h3><p>Dari Mabes TNI AU sampai TPST di Bali.</p><span>Selengkapnya</span></a>
+  <a href="instalasi.html"><img src="assets/img/lokasi-carangsari.jpg" alt="" loading="lazy"><h3>Lokasi terpasang</h3><p>Dari Mabes TNI AU sampai TPST di Bali. Terbaru: Pasar Weleri, Kendal.</p><span>Selengkapnya</span></a>
   <a href="tentang.html"><img src="assets/img/tim-workshop.jpg" alt="" loading="lazy"><h3>Tentang kami</h3><p>Tim, workshop, dan layanan setelah mesin terpasang.</p><span>Selengkapnya</span></a>
 </div>""")
     pc += bag("", "Solusi", """<h2>Dua kebutuhan, satu mesin.</h2>
@@ -452,8 +454,8 @@ def beranda():
     hp += bag("03", "Uji emisi", f"""<h2>Asapnya diuji di lapangan, termasuk dioksin.</h2>
 <p class="lead">Contoh asap diambil dari unit NICE yang sedang bekerja di TPST Catu, Bali. Semua parameter di bawah batas.</p>
 {k_grafik()}<p style="margin-top:24px"><a class="panah" href="bukti.html">Lihat legalitas lengkap →</a></p>""")
-    hp += bag("04", "Lokasi", f"""<h2>Sudah bekerja di {LOKASI} lokasi.</h2>
-<p class="lead">{UNIT} unit terpasang, semuanya beroperasi ({PER}).</p>{k_lokasi()}""", abu=True)
+    hp += bag("04", "Lokasi", f"""<h2>Sudah terpasang di {LOKASI} lokasi.</h2>
+<p class="lead">{UNIT} unit terpasang per {PER}. Terbaru: AG-500 di Pasar Weleri, Kendal.</p>{k_lokasi()}""", abu=True)
     hp += bag("05", "Pilih tipe", f"""<h2>Pilih tipe sesuai sampah per hari.</h2>{k_tabel_tipe()}
 <p style="margin-top:24px"><a class="panah" href="produk.html">Bandingkan ukuran ketiga tipe →</a></p>""")
     hp += bag("06", "Solusi", """<div class="pintu">
@@ -466,7 +468,7 @@ def beranda():
     isi += bag("", "Tanya jawab", f"""<h2>Pertanyaan yang sering diajukan.</h2>{k_tj(4)}
 <p style="margin-top:24px"><a class="panah" href="tanya-jawab.html">Lihat semua pertanyaan →</a></p>""")
     return halaman("index.html", "Beranda",
-        "NICE Hydrothermal Incinerator (insinerator) buatan Indonesia: mesin pengolah sisa sampah tanpa BBM, 100–1.000 kg per jam. Uji emisi di bawah baku mutu, TKDN ±63%, SNI 8423. 8 unit terpasang.",
+        "NICE Hydrothermal Incinerator (insinerator) buatan Indonesia: mesin pengolah sisa sampah tanpa BBM, 100–1.000 kg per jam. Uji emisi di bawah baku mutu, TKDN ±63%, SNI 8423. 9 unit terpasang.",
         isi, judul_tab="NICE Hydrothermal Incinerator — Olah sisa sampah di lokasi, tanpa BBM")
 
 def produk():
@@ -581,17 +583,29 @@ def regulasi():
         "Rangkuman Surat Menteri LH P.549/2026 tentang pengolahan sampah secara termal menggunakan insinerator (incinerator), dan posisi mesin NICE di setiap syarat. Unduh surat aslinya.", isi)
 
 def instalasi():
-    isi = judul_hal("Lokasi terpasang", f"{UNIT} unit di {LOKASI} lokasi, semuanya masih beroperasi.",
-        f"Pemakainya beragam: instansi pemerintah, kawasan industri, pengelola TPS, pesantren, perumahan, dan TPST. Data per {PER}.")
+    isi = judul_hal("Lokasi terpasang", f"{UNIT} unit di {LOKASI} lokasi, dari Jakarta sampai Bali.",
+        f"Pemakainya beragam: instansi pemerintah, kawasan industri, pengelola TPS, pesantren, perumahan, pasar, dan TPST. Data per {PER}.")
     isi += bag("01", "Sebaran", k_lokasi())
-    isi += bag("02", "Di lapangan", """<div class="dua">
+    isi += bag("02", "Terbaru", """<div class="video-blok">
+  <div><h2>AG-500 di Pasar Weleri, Kabupaten Kendal.</h2>
+  <p class="lead">Terpasang Desember 2026 untuk Dinas Perdagangan, Koperasi, dan Usaha Kecil dan Menengah Kabupaten Kendal.</p>
+  <p>Kapasitasnya 500 kg per jam. Pintunya sudah dilengkapi tirai udara, supaya panas dan asap yang keluar saat pintu dibuka berkurang.</p>
+  <p>Tekan tombol putar untuk melihat unitnya dan penyalaan api di ruang bakar. Lamanya 19 detik, tanpa suara.</p></div>
+  <figure><video controls muted playsinline preload="none" poster="assets/img/video-kendal.jpg" width="464" height="832" aria-label="Video mesin NICE AG-500 di Pasar Weleri, Kendal"><source src="assets/video/ag500-kendal.mp4" type="video/mp4"></video><figcaption>AG-500 · Pasar Weleri, Kendal</figcaption></figure>
+</div>
+<div class="tiga-foto" style="margin-top:40px">
+  <figure><img src="assets/img/kendal-pemasangan.jpg" alt="Pemasangan cerobong mesin NICE dengan crane di Pasar Weleri, Kendal" width="720" height="960" loading="lazy" style="aspect-ratio:3/4"><figcaption>Pemasangan cerobong dengan crane</figcaption></figure>
+  <figure><img src="assets/img/kendal-lengkap.jpg" alt="Mesin NICE AG-500 lengkap dengan cerobong di Pasar Weleri, Kendal" width="720" height="960" loading="lazy" style="aspect-ratio:3/4"><figcaption>Unit lengkap dengan cerobong</figcaption></figure>
+  <figure><img src="assets/img/kendal-panel.jpg" alt="Panel kendali mesin NICE di Pasar Weleri, Kendal" width="720" height="960" loading="lazy" style="aspect-ratio:3/4"><figcaption>Panel kendali</figcaption></figure>
+</div>""", abu=True)
+    isi += bag("03", "Di lapangan", """<div class="dua">
   <figure style="margin:0"><img src="assets/img/operator-carangsari.jpg" alt="Operator pengelola TPST memasukkan sampah ke ruang bakar mesin NICE di Carangsari, Bali" width="670" height="1248" loading="lazy"><figcaption>Operator pengelola TPST Carangsari, Bali, saat mesin bekerja.</figcaption></figure>
   <div><h2>Dijalankan oleh operator setempat.</h2>
   <p class="lead">Operator dari pengelola lokasi kami latih. Selama garansi 1 tahun, teknisi kami memeriksa mesin setiap 6 bulan.</p>
   <p class="kecil">Klien swasta kami sebut per sektor untuk menjaga kerahasiaan.</p></div>
-</div>""", abu=True)
+</div>""")
     return halaman("instalasi.html", "Lokasi terpasang",
-        "8 unit NICE Hydrothermal Incinerator terpasang di 7 lokasi: Mabes TNI AU, kawasan industri Cikarang, pengelola TPS Tangerang, pesantren Depok, perumahan Bandung, TPST di Bali.", isi)
+        "9 unit NICE Hydrothermal Incinerator terpasang di 8 lokasi: Mabes TNI AU, kawasan industri Cikarang, pengelola TPS Tangerang, pesantren Depok, perumahan Bandung, Pasar Weleri Kendal, TPST di Bali.", isi)
 
 def pemda():
     isi = judul_hal("Untuk pemerintah daerah", "Incinerator yang memenuhi surat Menteri LH dan buatan dalam negeri.",
@@ -606,8 +620,8 @@ def pemda():
   <li><b>SNI 8423</b><span>Bersertifikat untuk seri AG, berlaku sampai 2029.</span></li>
   <li><b>Workshop sendiri</b><span>Dirancang, dibuat, dan dipasang oleh tim Incinerator Center. Riset didampingi akademisi Telkom University.</span></li>
 </ul>""", abu=True)
-    isi += bag("03", "Sudah dipakai", f"""<h2>Dipakai instansi pemerintah dan TPST.</h2>
-<p class="lead">Dari Mabes TNI AU di Jakarta Timur sampai TPST Carangsari dan TPST Catu di Bali. {UNIT} unit di {LOKASI} lokasi, semuanya beroperasi ({PER}).</p>
+    isi += bag("03", "Sudah dipakai", f"""<h2>Dipilih instansi pemerintah dan TPST.</h2>
+<p class="lead">Mabes TNI AU di Jakarta Timur, TPST Carangsari dan TPST Catu di Bali, dan yang terbaru Pasar Weleri di Kabupaten Kendal. Seluruhnya {UNIT} unit di {LOKASI} lokasi ({PER}).</p>
 {k_lokasi(foto=False)}""")
     isi += bag("04", "Langkah", f"""<h2>Kami siap memaparkan di kantor Bapak/Ibu.</h2>
 <p class="lead">Kirim perkiraan sisa sampah terpilah per hari. Kami kirim rekomendasi tipe dan Surat Penawaran Harga, atau menjadwalkan presentasi dan kunjungan ke workshop untuk melihat uji bakar.</p>
@@ -626,7 +640,7 @@ def perusahaan():
   <li><b>Didampingi</b><span>Garansi 1 tahun, pemeriksaan teknisi setiap 6 bulan, respons teknisi 1×24 jam.</span></li>
 </ul>""")
     isi += bag("02", "Sudah dipakai", f"""<h2>Bekerja di kawasan industri, perumahan, dan pesantren.</h2>
-<p class="lead">{UNIT} unit di {LOKASI} lokasi, semuanya beroperasi ({PER}).</p>
+<p class="lead">{UNIT} unit terpasang di {LOKASI} lokasi ({PER}).</p>
 {k_lokasi()}""", abu=True)
     isi += bag("03", "Pilih tipe", f"""<h2>Sesuaikan dengan sampah per hari.</h2>
 {k_tabel_tipe()}
