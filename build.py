@@ -43,7 +43,6 @@ INSTAGRAM = [  # (jenis "p" atau "reel", kode postingan)
     ("reel", "DbXplC_v_lp"), ("reel", "DYeValcv0Ap"), ("reel", "DaSDTSyPh_O"),
     ("reel", "Dd-a46iP-7X"), ("p", "DPlHmA9j_ZX"), ("p", "Dc-fmD-j3Bh"),
 ]
-WA_BUNDEL = None  # diisi setelah fungsi wa() ada
 
 def menu_html(file, hp=False):
     out = []
