@@ -413,7 +413,7 @@ def beranda():
   <div class="teks">
     <p class="label">NICE Hydrothermal Incinerator</p>
     <h1><span>Olah sisa sampah</span><span>di lokasi,</span><span>tanpa BBM.</span></h1>
-    <p class="lead">Mesin pengolah sampah buatan Indonesia, kapasitas 100–1.000 kg per jam. Emisinya teruji laboratorium, dan mesinnya sudah terpasang di {LOKASI} lokasi.</p>
+    <p class="lead">Mesin pengolah sampah buatan Indonesia, kapasitas 100–1.000 kg per jam. Emisinya teruji laboratorium, dan mesinnya sudah bekerja di {LOKASI} lokasi.</p>
     <div class="aksi">
       <a class="tbl wa" href="{WA_HITUNG}">{IKON_WA} Konsultasi lewat WhatsApp</a>
       <a class="panah" href="produk.html">Lihat pilihan tipe →</a>
@@ -423,7 +423,7 @@ def beranda():
   <figure class="foto"><img src="assets/img/hero-ag300-carangsari.jpg" alt="Mesin insinerator NICE AG-300 bermotif ukiran Bali, terpasang di TPST Carangsari, Bali" width="1086" height="1448" fetchpriority="high"><figcaption>AG-300 terpasang · TPST Carangsari, Bali</figcaption></figure>
 </div></section>
 <section class="bukti-jalur"><div class="wrap"><ul>
-  <li><span class="angka">{UNIT} unit</span><span>terpasang di {LOKASI} lokasi. Terbaru: Pasar Weleri, Kendal ({PER})</span></li>
+  <li><span class="angka">{UNIT} unit</span><span>terpasang di {LOKASI} lokasi, semuanya beroperasi. Terbaru: Pasar Weleri, Kendal ({PER})</span></li>
   <li><span class="angka">0,034</span><span>dioksin & furan, batasnya 0,1. Semua parameter emisi di bawah baku mutu (uji lapangan, Nov 2026)</span></li>
   <li><span class="angka">±63%</span><span>TKDN Kemenperin, tipe 300, 500, dan 1.000</span></li>
   <li><span class="angka">SNI 8423</span><span>bersertifikat, berlaku sampai 2029</span></li>
@@ -454,8 +454,8 @@ def beranda():
     hp += bag("03", "Uji emisi", f"""<h2>Asapnya diuji di lapangan, termasuk dioksin.</h2>
 <p class="lead">Contoh asap diambil dari unit NICE yang sedang bekerja di TPST Catu, Bali. Semua parameter di bawah batas.</p>
 {k_grafik()}<p style="margin-top:24px"><a class="panah" href="bukti.html">Lihat legalitas lengkap →</a></p>""")
-    hp += bag("04", "Lokasi", f"""<h2>Sudah terpasang di {LOKASI} lokasi.</h2>
-<p class="lead">{UNIT} unit terpasang per {PER}. Terbaru: AG-500 di Pasar Weleri, Kendal.</p>{k_lokasi()}""", abu=True)
+    hp += bag("04", "Lokasi", f"""<h2>Sudah bekerja di {LOKASI} lokasi.</h2>
+<p class="lead">{UNIT} unit terpasang, semuanya beroperasi ({PER}). Terbaru: AG-500 di Pasar Weleri, Kendal.</p>{k_lokasi()}""", abu=True)
     hp += bag("05", "Pilih tipe", f"""<h2>Pilih tipe sesuai sampah per hari.</h2>{k_tabel_tipe()}
 <p style="margin-top:24px"><a class="panah" href="produk.html">Bandingkan ukuran ketiga tipe →</a></p>""")
     hp += bag("06", "Solusi", """<div class="pintu">
@@ -583,12 +583,12 @@ def regulasi():
         "Rangkuman Surat Menteri LH P.549/2026 tentang pengolahan sampah secara termal menggunakan insinerator (incinerator), dan posisi mesin NICE di setiap syarat. Unduh surat aslinya.", isi)
 
 def instalasi():
-    isi = judul_hal("Lokasi terpasang", f"{UNIT} unit di {LOKASI} lokasi, dari Jakarta sampai Bali.",
+    isi = judul_hal("Lokasi terpasang", f"{UNIT} unit di {LOKASI} lokasi, semuanya beroperasi.",
         f"Pemakainya beragam: instansi pemerintah, kawasan industri, pengelola TPS, pesantren, perumahan, pasar, dan TPST. Data per {PER}.")
     isi += bag("01", "Sebaran", k_lokasi())
     isi += bag("02", "Terbaru", """<div class="video-blok">
   <div><h2>AG-500 di Pasar Weleri, Kabupaten Kendal.</h2>
-  <p class="lead">Terpasang Desember 2026 untuk Dinas Perdagangan, Koperasi, dan Usaha Kecil dan Menengah Kabupaten Kendal.</p>
+  <p class="lead">Terpasang Desember 2026 dan sudah beroperasi, untuk Dinas Perdagangan, Koperasi, dan Usaha Kecil dan Menengah Kabupaten Kendal.</p>
   <p>Kapasitasnya 500 kg per jam. Pintunya sudah dilengkapi tirai udara, supaya panas dan asap yang keluar saat pintu dibuka berkurang.</p>
   <p>Tekan tombol putar untuk melihat unitnya dan penyalaan api di ruang bakar. Lamanya 19 detik, tanpa suara.</p></div>
   <figure><video controls muted playsinline preload="none" poster="assets/img/video-kendal.jpg" width="464" height="832" aria-label="Video mesin NICE AG-500 di Pasar Weleri, Kendal"><source src="assets/video/ag500-kendal.mp4" type="video/mp4"></video><figcaption>AG-500 · Pasar Weleri, Kendal</figcaption></figure>
@@ -620,8 +620,8 @@ def pemda():
   <li><b>SNI 8423</b><span>Bersertifikat untuk seri AG, berlaku sampai 2029.</span></li>
   <li><b>Workshop sendiri</b><span>Dirancang, dibuat, dan dipasang oleh tim Incinerator Center. Riset didampingi akademisi Telkom University.</span></li>
 </ul>""", abu=True)
-    isi += bag("03", "Sudah dipakai", f"""<h2>Dipilih instansi pemerintah dan TPST.</h2>
-<p class="lead">Mabes TNI AU di Jakarta Timur, TPST Carangsari dan TPST Catu di Bali, dan yang terbaru Pasar Weleri di Kabupaten Kendal. Seluruhnya {UNIT} unit di {LOKASI} lokasi ({PER}).</p>
+    isi += bag("03", "Sudah dipakai", f"""<h2>Dipakai instansi pemerintah dan TPST.</h2>
+<p class="lead">Mabes TNI AU di Jakarta Timur, TPST Carangsari dan TPST Catu di Bali, dan yang terbaru Pasar Weleri di Kabupaten Kendal. Seluruhnya {UNIT} unit di {LOKASI} lokasi, semuanya beroperasi ({PER}).</p>
 {k_lokasi(foto=False)}""")
     isi += bag("04", "Langkah", f"""<h2>Kami siap memaparkan di kantor Bapak/Ibu.</h2>
 <p class="lead">Kirim perkiraan sisa sampah terpilah per hari. Kami kirim rekomendasi tipe dan Surat Penawaran Harga, atau menjadwalkan presentasi dan kunjungan ke workshop untuk melihat uji bakar.</p>
@@ -640,7 +640,7 @@ def perusahaan():
   <li><b>Didampingi</b><span>Garansi 1 tahun, pemeriksaan teknisi setiap 6 bulan, respons teknisi 1×24 jam.</span></li>
 </ul>""")
     isi += bag("02", "Sudah dipakai", f"""<h2>Bekerja di kawasan industri, perumahan, dan pesantren.</h2>
-<p class="lead">{UNIT} unit terpasang di {LOKASI} lokasi ({PER}).</p>
+<p class="lead">{UNIT} unit di {LOKASI} lokasi, semuanya beroperasi ({PER}).</p>
 {k_lokasi()}""", abu=True)
     isi += bag("03", "Pilih tipe", f"""<h2>Sesuaikan dengan sampah per hari.</h2>
 {k_tabel_tipe()}
