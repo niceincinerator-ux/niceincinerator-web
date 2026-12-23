@@ -24,7 +24,7 @@ def wa(pesan="Halo NICE, saya ingin konsultasi pengolahan sampah."):
     return f"https://wa.me/{WA1}?text=" + urllib.parse.quote(pesan)
 
 WA_HITUNG = wa("Halo NICE, saya ingin rekomendasi tipe mesin. Perkiraan sampah kami per hari: ... (ton / truk / gerobak). Lokasi: ...")
-WA_COMPRO = wa("Halo NICE, mohon dikirimi Company Profile dan brosur NICE Hydrothermal Incinerator.")
+WA_COMPRO = wa("Halo NICE, mohon dikirimi Company Profile NICE Hydrothermal Incinerator.")
 WA_BUNDEL = wa("Halo NICE, mohon dikirimi Bundel Legalitas NICE Hydrothermal Incinerator (SNI, TKDN, uji emisi, sertifikat merek).")
 WA_KUNJUNG = wa("Halo NICE, kami ingin menjadwalkan presentasi / kunjungan ke workshop untuk melihat uji bakar.")
 
@@ -698,12 +698,13 @@ def unduh():
     isi = judul_hal("Unduh", "Dokumen untuk Bapak/Ibu.",
         "Unduh langsung, atau minta kami kirimkan lewat WhatsApp.")
     isi += bag("01", "Dokumen", f"""<ul class="unduh-daftar">
+  <li><img src="assets/img/brosur-hal1.jpg" alt="Sampul brosur NICE Hydrothermal Incinerator" width="513" height="725"><div><h3>Brosur NICE</h3><p>Ringkasan mesin: kebutuhan kayu, listrik, air, dan operator, hasil uji dioksin, serta TKDN. PDF, 4 halaman, 1,8 MB.</p></div><div class="aksi" style="margin:0"><a class="tbl" href="unduh/Brosur_NICE_Hydrothermal_Incinerator.pdf">Unduh</a></div></li>
   <li><img src="assets/img/dok-sni.png" alt="" width="1041" height="550" style="aspect-ratio:3/4;object-fit:cover;object-position:left top"><div><h3>Bundel Legalitas NICE</h3><p>Sertifikat SNI 8423, sertifikat TKDN, laporan uji laboratorium, dan sertifikat merek. Kami kirim langsung lewat WhatsApp dalam format PDF.</p></div><div class="aksi" style="margin:0"><a class="tbl wa" href="{WA_BUNDEL}">{IKON_WA} Minta</a></div></li>
   <li><img src="assets/img/p549-hal1.jpg" alt="" width="509" height="714"><div><h3>Surat Menteri LH P.549/2026</h3><p>Pengolahan sampah secara termal menggunakan incinerator, 20 Februari 2026. PDF, 4 halaman, 0,5 MB. <a href="regulasi.html">Baca rangkumannya</a>.</p></div><div class="aksi" style="margin:0"><a class="tbl" href="unduh/Surat_Menteri_LH_P549_2026_Insinerator.pdf">Unduh</a></div></li>
-  <li><img src="assets/img/tim-workshop.jpg" alt="" width="1600" height="1048" style="aspect-ratio:3/4;object-fit:cover"><div><h3>Company Profile & brosur</h3><p>Kami kirim langsung lewat WhatsApp dalam format PDF.</p></div><div class="aksi" style="margin:0"><a class="tbl wa" href="{WA_COMPRO}">{IKON_WA} Minta</a></div></li>
+  <li><img src="assets/img/tim-workshop.jpg" alt="" width="1600" height="1048" style="aspect-ratio:3/4;object-fit:cover"><div><h3>Company Profile</h3><p>Kami kirim langsung lewat WhatsApp dalam format PDF.</p></div><div class="aksi" style="margin:0"><a class="tbl wa" href="{WA_COMPRO}">{IKON_WA} Minta</a></div></li>
 </ul>""")
     return halaman("unduh.html", "Unduh dokumen",
-        "Unduh Bundel Legalitas NICE Hydrothermal Incinerator (SNI 8423, TKDN, uji emisi) dan Surat Menteri LH P.549/2026 tentang incinerator.", isi)
+        "Unduh brosur NICE Hydrothermal Incinerator dan Surat Menteri LH P.549/2026, atau minta Bundel Legalitas (SNI 8423, TKDN, uji emisi) lewat WhatsApp.", isi)
 
 def kontak():
     isi = judul_hal("Kontak", "Kirim perkiraan sampah Bapak/Ibu. Kami balas dengan rekomendasi.")
